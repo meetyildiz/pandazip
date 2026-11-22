@@ -1,0 +1,5 @@
+# Benchmark harness dependencies (installed separately from requirements.txt)
+-r requirements-dev.txt
+seaborn
+matplotlib
+pandas  # re-exported, but ensures version consistency

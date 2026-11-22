@@ -100,8 +100,71 @@ pip install -r requirements-dev.txt
 python -m pytest test/test_pandazip.py
 ```
 
-The test suite runs on Python 3.11–3.13 via GitHub Actions.
+## Benchmark harness
+
+A standalone benchmark package for evaluating `pandazip` on toy datasets and
+measuring memory reduction, speed, fidelity, and downstream ML impact.
+
+See the ``benchmarks/`` directory for:
+
+- ``benchmarks/cli.py`` — CLI entry point (`python -m benchmarks`)
+- ``benchmarks/datasets.py`` — Dataset registry with sklearn, synthetic,
+  and real-world toy dataset loaders (cached under ``benchmarks/.cache/``).
+- ``benchmarks/metrics.py`` — Memory, timing, fidelity, and downstream model
+  evaluation helpers.
+- ``benchmarks/runner.py`` — Orchestration engine that isolates per-dataset
+  failures and handles known issues (e.g. pandas extension dtypes).
+- ``benchmarks/report.py`` — Markdown/JSON/CSV reports and optional matplotlib
+  plots.
+- ``benchmarks/__init__.py`` / ``benchmarks/__main__.py`` — Package scaffolding.
+
+### Quick smoke test
+
+```bash
+python -m benchmarks --datasets iris,wine --no-parallel --no-downstream \
+    --no-transform-check --output-dir ./results
+```
+
+This produces ``results/report.md``, ``results/results.json``, and
+``results/results.csv``.
+
+### CLI flags
+
+| Flag | Default | Description |
+|---|---|---|
+| `--datasets` | ``all`` | Comma-separated dataset names. |
+| `--core-only` | `False` | Exclude real-world datasets. |
+| `--offline` | `False` | Do not download datasets. |
+| `--list-datasets` | — | List available datasets and exit. |
+| `--configs` | ``default`` | Comma-separated config presets. |
+| `--repeats` | `3` | Number of timing repetitions. |
+| `--warmup` | `1` | Warmup repetitions before timing. |
+| `--cv` | `3` | Cross-validation folds for downstream. |
+| `--seed` | `42` | Random seed. |
+| `--no-parallel` | `False` | Run pandazip serially. |
+| `--compare-execution` | `False` | Run both parallel and serial modes. |
+| `--no-downstream` | `False` | Skip downstream ML evaluation. |
+| `--no-transform-check` | `False` | Skip the transform/check transformations. |
+| `--plots` | `False` | Generate PNG charts (requires matplotlib). |
+| `--strict` | `False` | Exit non-zero on unexpected failures. |
+| `--quiet` | `False` | Suppress per-dataset output. |
+
+### Status codes
+
+Results carry a status: ``ok``, ``known_issue``, ``failed``, or ``skipped``.
+``known_issue`` indicates a documented issue (e.g. ``nullable_dtypes`` with
+extension dtypes). ``failed`` is unexpected and will cause a non-zero exit
+with ``--strict``.
+
+## Development
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest test/
+```
 
 ## License
+
+MIT — see [LICENSE](LICENSE).
 
 MIT — see [LICENSE](LICENSE).
