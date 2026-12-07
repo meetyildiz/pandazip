@@ -1,3 +1,5 @@
+import warnings
+
 import pytest
 import pandas as pd
 import numpy as np
@@ -150,5 +152,46 @@ def test_pandas_int_only_casts_whole_numbers(parallel):
     assert str(compressed['with_nan'].dtype) == 'Int64'
     assert pd.isna(compressed['with_nan']).sum() == 1
     assert np.issubdtype(compressed['fractional'].dtype, np.floating)
+
+def test_transform_unseen_category_becomes_nan_without_deprecation():
+    # Values not seen during fitting must become NaN (documented behavior)
+    # without going through the implicit coercion that pandas deprecates
+    # (Pandas4Warning, a DeprecationWarning subclass, on pandas 3+).
+    df_train = pd.DataFrame({'c': ['a', 'b', 'a']})
+    df_test = pd.DataFrame({'c': ['a', 'unseen', None, 'b']})
+
+    zipper = Pandazip()
+    zipper.fit_transform(df_train.copy())
+
+    with warnings.catch_warnings():
+        warnings.simplefilter('error', DeprecationWarning)
+        transformed = zipper.transform(df_test.copy())
+
+    assert isinstance(transformed['c'].dtype, pd.CategoricalDtype)
+    assert list(transformed['c'].cat.categories) == ['a', 'b']
+    assert transformed['c'].iloc[0] == 'a'
+    assert pd.isna(transformed['c'].iloc[1])  # unseen value -> NaN
+    assert pd.isna(transformed['c'].iloc[2])  # pre-existing NaN preserved
+    assert transformed['c'].iloc[3] == 'b'
+
+def test_transform_unseen_category_keeps_ordered_dtype():
+    # Re-casting in transform() must not drop category ordering.
+    df_train = pd.DataFrame({
+        'c': pd.Series(['low', 'high'],
+                       dtype=pd.CategoricalDtype(categories=['low', 'high'],
+                                                 ordered=True))
+    })
+    zipper = Pandazip()
+    zipper.fit_transform(df_train.copy())
+
+    df_test = pd.DataFrame({'c': ['high', 'mid', 'low']})
+    transformed = zipper.transform(df_test.copy())
+
+    assert isinstance(transformed['c'].dtype, pd.CategoricalDtype)
+    assert transformed['c'].dtype.ordered is True
+    assert list(transformed['c'].cat.categories) == ['low', 'high']
+    assert transformed['c'].iloc[0] == 'high'
+    assert pd.isna(transformed['c'].iloc[1])  # unseen value -> NaN
+    assert transformed['c'].iloc[2] == 'low'
 
 

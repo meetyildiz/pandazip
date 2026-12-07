@@ -64,9 +64,14 @@ class Pandazip:
             if col not in data.columns:
                 continue
 
-            # Category columns are not numeric; cast them directly.
+            # Category columns are not numeric; cast them directly. Values
+            # unseen during fitting become NaN. Mask those entries before
+            # casting: pandas 4 will reject the implicit coercion of
+            # out-of-category values that astype() only warns about today
+            # (Pandas4Warning on pandas 3).
             if isinstance(tp, pd.CategoricalDtype):
-                data[col] = data[col].astype(tp)
+                s = data[col]
+                data[col] = s.where(s.isin(tp.categories)).astype(tp)
                 continue
 
             s = pd.to_numeric(data[col], errors='coerce')
