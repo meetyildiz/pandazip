@@ -97,7 +97,7 @@ Applies the dtypes learned by `fit_transform` to `data` and returns it.
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest test/test_pandazip.py
+python -m pytest test/
 ```
 
 ## Benchmark harness
@@ -156,15 +156,6 @@ Results carry a status: ``ok``, ``known_issue``, ``failed``, or ``skipped``.
 extension dtypes). ``failed`` is unexpected and will cause a non-zero exit
 with ``--strict``.
 
-## Development
-
-```bash
-pip install -r requirements-dev.txt
-python -m pytest test/
-```
-
 ## License
-
-MIT — see [LICENSE](LICENSE).
 
 MIT — see [LICENSE](LICENSE).
