@@ -26,9 +26,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e . -r requirements-benchmark.txt
 
-      - name: Install benchmark harness
-        run: pip install .  # installs benchmarks package too
-
       - name: Run test suite
         run: python -m pytest test/ -v
 

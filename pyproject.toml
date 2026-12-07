@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pandazip"
+version = "0.2.0"
+description = "Decrease DataFrame size with 2 lines of code."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "MEHMET YILDIZ", email = "myildiz.ie@gmail.com" },
+]
+keywords = ["pandas", "dataframe", "memory", "compression", "downcasting", "categorical"]
+requires-python = ">=3.11"
+dependencies = [
+    "pandas",
+    "joblib",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://github.com/meetyildiz/pandazip"
+Repository = "https://github.com/meetyildiz/pandazip"
+Issues = "https://github.com/meetyildiz/pandazip/issues"
+
+[tool.setuptools]
+packages = ["pandazip"]
