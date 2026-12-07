@@ -51,7 +51,7 @@ class Pandazip:
                 data[col] = self._reduce(data[col])
         
         gc.collect()
-        self.dtpes = data.dtypes
+        self.dtypes = data.dtypes
 
         final_size = round(data.memory_usage(deep=False).sum(), 2)
         print("Output size: {}".format(final_size))
@@ -60,7 +60,7 @@ class Pandazip:
 
 
     def transform(self, data):
-        for col, tp in self.dtpes.items():
+        for col, tp in self.dtypes.items():
             if col not in data.columns:
                 continue
 

@@ -412,7 +412,7 @@ def measure_transform_check(
     seed: int = 42,
 ) -> dict:
     """Check ``transform`` on a sample and exercise unseen categories."""
-    if not hasattr(zipper, "dtpes"):
+    if not hasattr(zipper, "dtypes"):
         return {
             "status": "error",
             "error_type": "AttributeError",
@@ -459,7 +459,7 @@ def measure_transform_check(
     unseen_column = None
     unseen_becomes_nan = None
     for column in sample.columns:
-        dtype = zipper.dtpes.get(column)
+        dtype = zipper.dtypes.get(column)
         if isinstance(dtype, pd.CategoricalDtype):
             categories = set(dtype.categories)
             sentinel = "__pandazip_unseen__"
