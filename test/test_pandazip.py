@@ -153,6 +153,14 @@ def test_pandas_int_only_casts_whole_numbers(parallel):
     assert pd.isna(compressed['with_nan']).sum() == 1
     assert np.issubdtype(compressed['fractional'].dtype, np.floating)
 
+def test_verbose_false_is_quiet_on_init(capsys):
+    # verbose=False must silence even the constructor banner.
+    Pandazip(verbose=False)
+    assert capsys.readouterr().out == ""
+
+    Pandazip()  # default verbose=True still announces itself
+    assert "Pandazip started" in capsys.readouterr().out
+
 def test_transform_unseen_category_becomes_nan_without_deprecation():
     # Values not seen during fitting must become NaN (documented behavior)
     # without going through the implicit coercion that pandas deprecates

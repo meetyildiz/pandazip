@@ -11,11 +11,12 @@ class Pandazip:
     """
 
     def __init__(self, pandas_category=True, pandas_int=False, parallel=True, verbose=True):
-        print("Pandazip started")
         self.pandas_category = pandas_category
         self.pandas_int = pandas_int
         self.parallel = parallel
         self.verbose = verbose
+        if self.verbose:
+            print("Pandazip started")
 
     def fit_transform(self, data):
 
