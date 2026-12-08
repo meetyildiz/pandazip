@@ -54,6 +54,10 @@ datasets — sklearn classics, real-world tables (Titanic, diamonds, California
 housing), and synthetic stress tests: **median ~4× memory reduction, up to
 17×**, with virtually no impact on downstream model quality.
 
+<p align="center">
+  <img src="https://github.com/meetyildiz/pandazip/blob/master/docs/images/compression-ratio.png?raw=true" alt="Pandazip compression ratio across benchmark datasets" width="720" />
+</p>
+
 | Dataset | Rows × Cols | Memory (deep) | Compression | Downstream ML Δ |
 |---|---|---|---:|---:|
 | titanic | 891 × 15 | 279 KB → 16 KB | **17.3×** | +0.0000 acc |
