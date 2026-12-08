@@ -47,6 +47,35 @@ x_test = zipper.transform(x_test)
 returns the compressed frame. `transform` applies those learned dtypes to new
 data.
 
+## Benchmarks
+
+Measured with the bundled [benchmark harness](#benchmark-harness) across 16
+datasets — sklearn classics, real-world tables (Titanic, diamonds, California
+housing), and synthetic stress tests: **median ~4× memory reduction, up to
+17×**, with virtually no impact on downstream model quality.
+
+| Dataset | Rows × Cols | Memory (deep) | Compression | Downstream ML Δ |
+|---|---|---|---:|---:|
+| titanic | 891 × 15 | 279 KB → 16 KB | **17.3×** | +0.0000 acc |
+| penguins | 344 × 7 | 66 KB → 4.3 KB | **15.5×** | +0.0000 acc |
+| synthetic_classification | 3,000 × 7 | 378 KB → 36 KB | 10.6× | +0.0000 acc |
+| breast_cancer | 569 × 31 | 138 KB → 34 KB | 4.1× | +0.0000 acc |
+| california_housing | 20,640 × 9 | 1.4 MB → 363 KB | 4.0× | +0.0000 r² |
+| diamonds | 53,940 × 10 | 3.0 MB → 897 KB | 3.5× | −0.0000 r² |
+
+- **Fast**: `fit_transform` finishes in tens of milliseconds on these frames;
+  applying the learned dtypes with `transform` takes ~1–8 ms.
+- **Faithful**: integer downcasts are lossless, and the largest downstream
+  metric change across the whole suite was −0.001 accuracy (3-fold CV).
+
+Reproduce everything with:
+
+```bash
+python -m benchmarks   # full suite → results/report.md, .json, .csv
+```
+
+*Measured on Apple silicon (10 cores), Python 3.13, pandas 3.1.2, pandazip 0.2.0.*
+
 ## What it does
 
 | Column kind | Result |
@@ -103,7 +132,8 @@ python -m pytest test/
 ## Benchmark harness
 
 A standalone benchmark package for evaluating `pandazip` on toy datasets and
-measuring memory reduction, speed, fidelity, and downstream ML impact.
+measuring memory reduction, speed, fidelity, and downstream ML impact. The
+latest results are summarized in the [Benchmarks](#benchmarks) section above.
 
 See the ``benchmarks/`` directory for:
 
