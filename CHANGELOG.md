@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-08
+
+### Added
+
+- README "Benchmarks" section with results from a full benchmark-harness
+  run (16 datasets): median ~4× deep-memory reduction, up to 17.3× on
+  Titanic, downstream ML impact within ±0.001.
+- Compression-ratio chart (`docs/images/compression-ratio.png`) embedded
+  in the README; renders on both GitHub and PyPI.
+
+### Changed
+
+- Documentation only; no library code changes since 0.2.0.
+
 ## [0.2.0] - 2026-12-07
 
 ### Added
@@ -54,5 +68,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   smallest feasible dtype and convert low-cardinality object columns to
   categoricals, with optional parallel execution.
 
+[0.2.1]: https://github.com/meetyildiz/pandazip/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/meetyildiz/pandazip/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/meetyildiz/pandazip/releases/tag/v0.1.0

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pandazip"
-version = "0.2.0"
+version = "0.2.1"
 description = "Decrease DataFrame size with 2 lines of code."
 readme = "README.md"
 license = "MIT"
