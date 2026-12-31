@@ -739,8 +739,6 @@ def write_markdown(results: Sequence[dict], meta: dict, path: Path) -> None:
             "memory than `float16`, because `Int64` is eight bytes per value.",
             "- Pandas extension dtypes (`Int64`, `Float64`, `boolean`) are not "
             "supported by pandazip 0.1.0 and are reported as a known issue.",
-            "- Datetime columns are converted to integer nanoseconds. Values can "
-            "be preserved while the dtype semantics change.",
             "- Values not seen during fitting become `NaN` when transforming "
             "categorical columns.",
             "- Timings for very small datasets are dominated by process startup "
