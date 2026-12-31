@@ -64,6 +64,24 @@ def test_fit_transform_consistency(parallel):
     assert compressed['obj_col'].dtype == 'category'
     pd.testing.assert_frame_equal(df.astype(compressed.dtypes), compressed)
 
+@pytest.mark.parametrize("parallel", [True, False])
+def test_preserve_datetime_and_timedelta_columns(parallel):
+    dates = pd.to_datetime(["2020-01-01 12:00:00", "2021-06-01 00:00:00", None])
+    df = pd.DataFrame({
+        'when': dates,
+        'local': dates.tz_localize('UTC'),
+        'elapsed': pd.to_timedelta([1, -2, None], unit='s'),
+        'n': [1, 2, 3],
+    })
+    expected = df.astype({'n': np.uint8})
+    zipper = Pandazip(parallel=parallel)
+    compressed = zipper.fit_transform(df.copy())
+    pd.testing.assert_frame_equal(compressed, expected)
+
+    other = df.iloc[::-1].copy()
+    other['local'] = other['local'].dt.tz_convert('Asia/Tokyo')
+    pd.testing.assert_frame_equal(zipper.transform(other), expected.iloc[::-1])
+
 def test_parallel_and_serial_results_match():
     df = pd.DataFrame({
         'small_int': [1, 2, 3],

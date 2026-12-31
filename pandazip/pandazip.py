@@ -32,8 +32,8 @@ class Pandazip:
         for col in data.columns:
             if self.verbose:
                 print(col)
-            # Only convert to numeric if it's not already a category or string column that should be one
-            if self._is_category_candidate(data[col].dtype):
+            dtype = data[col].dtype
+            if self._is_temporal(dtype) or self._is_category_candidate(dtype):
                 continue
             data[col] = pd.to_numeric(data[col], errors='coerce')
 
@@ -65,6 +65,10 @@ class Pandazip:
             if col not in data.columns:
                 continue
 
+            if self._is_temporal(tp):
+                data[col] = data[col].astype(tp)
+                continue
+
             # Category columns are not numeric; cast them directly. Values
             # unseen during fitting become NaN. Mask those entries before
             # casting: pandas 4 will reject the implicit coercion of
@@ -89,6 +93,11 @@ class Pandazip:
 
 
 
+    @staticmethod
+    def _is_temporal(dtype):
+        return (pd.api.types.is_datetime64_any_dtype(dtype)
+                or pd.api.types.is_timedelta64_dtype(dtype))
+
     def _is_category_candidate(self, dtype):
         """Return True for dtypes that should be left as categories."""
         if isinstance(dtype, pd.CategoricalDtype):
@@ -108,6 +117,10 @@ class Pandazip:
         )
 
     def _reduce(self, s):
+        # Numeric coercion would turn NaT into an ordinary integer.
+        if self._is_temporal(s.dtype):
+            return s
+
         # Check if it's already category or string that should be one BEFORE calling to_numeric
         if self._is_category_candidate(s.dtype):
             return s.astype('category')
